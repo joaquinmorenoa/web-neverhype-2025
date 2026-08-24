@@ -1,0 +1,35 @@
+# Robots.txt para NeverHype - Agencia de Marketing Digital
+# Sitio web optimizado para SEO en marketing digital, IA y desarrollo web
+
+User-agent: *
+Allow: /
+
+# Permitir acceso a recursos importantes para SEO
+Allow: /assets/
+Allow: /*.css
+Allow: /*.js
+Allow: /*.jpg
+Allow: /*.png
+Allow: /*.svg
+Allow: /*.ico
+
+# Bloquear archivos innecesarios
+Disallow: /cdn-cgi/
+Disallow: /*.pdf$
+
+# Sitemap para indexación de Google
+Sitemap: https://neverhype.com/sitemap.xml
+
+# Crawl-delay para bots específicos
+User-agent: Bingbot
+Crawl-delay: 1
+
+User-agent: Slurp
+Crawl-delay: 1
+
+# Permitir acceso completo a Google
+User-agent: Googlebot
+Allow: /
+
+# Optimización para búsquedas de marketing digital
+# Keywords objetivo: marketing digital, inteligencia artificial, desarrollo web, gestión redes sociales

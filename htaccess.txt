@@ -1,0 +1,79 @@
+# .htaccess para NeverHype - Optimización SEO y rendimiento
+# Agencia de Marketing Digital con IA
+
+# Redirección para política de privacidad (URL limpia)
+RewriteEngine On
+RewriteRule ^privacy-policy/?$ privacy-policy.html [L]
+
+# Redirecciones 301 para SEO (si cambias URLs)
+RewriteRule ^servicios/?$ /#services [R=301,L]
+RewriteRule ^contacto/?$ /#contact [R=301,L]
+RewriteRule ^nosotros/?$ /#about [R=301,L]
+
+# Compresión GZIP para mejor velocidad de carga
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/plain
+    AddOutputFilterByType DEFLATE text/html
+    AddOutputFilterByType DEFLATE text/xml
+    AddOutputFilterByType DEFLATE text/css
+    AddOutputFilterByType DEFLATE application/xml
+    AddOutputFilterByType DEFLATE application/xhtml+xml
+    AddOutputFilterByType DEFLATE application/rss+xml
+    AddOutputFilterByType DEFLATE application/javascript
+    AddOutputFilterByType DEFLATE application/x-javascript
+    AddOutputFilterByType DEFLATE image/svg+xml
+</IfModule>
+
+# Cache para mejor rendimiento SEO
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpg "access plus 1 month"
+    ExpiresByType image/jpeg "access plus 1 month"
+    ExpiresByType image/gif "access plus 1 month"
+    ExpiresByType image/png "access plus 1 month"
+    ExpiresByType image/svg+xml "access plus 1 month"
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/pdf "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType application/x-javascript "access plus 1 month"
+    ExpiresByType text/html "access plus 1 week"
+</IfModule>
+
+# Headers de seguridad para mejor SEO
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options nosniff
+    Header always set X-Frame-Options DENY
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
+
+# Redirección HTTPS para SEO (si tienes SSL)
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Redirección WWW (elige una versión para evitar contenido duplicado)
+RewriteCond %{HTTP_HOST} ^www\.neverhype\.com [NC]
+RewriteRule ^(.*)$ https://neverhype.com/$1 [L,R=301]
+
+# Bloquear acceso a archivos sensibles
+<Files ~ "^\.">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Página de error 404 personalizada
+ErrorDocument 404 /index.html
+
+# Configuración de tipos MIME
+AddType application/font-woff2 .woff2
+AddType image/svg+xml .svg
+AddType application/json .json
+
+# Optimización para Core Web Vitals
+<IfModule mod_headers.c>
+    # Preload recursos críticos
+    Header add Link "</assets/logo.png>;rel=preload;as=image"
+    Header add Link "</styles.css>;rel=preload;as=style"
+    Header add Link "</main.js>;rel=preload;as=script"
+</IfModule>

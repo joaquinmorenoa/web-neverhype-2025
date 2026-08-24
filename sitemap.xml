@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" 
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://neverhype.com/</loc>
+    <lastmod>2025-01-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://neverhype.com/assets/header.jpg</image:loc>
+      <image:title>Agencia de Marketing Digital con Inteligencia Artificial</image:title>
+      <image:caption>NeverHype - Especialistas en marketing digital, desarrollo web y gestión de redes sociales</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://neverhype.com/assets/about.png</image:loc>
+      <image:title>Equipo de especialistas en IA y marketing digital</image:title>
+      <image:caption>Profesionales en inteligencia artificial y business intelligence</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://neverhype.com/assets/portfolio.png</image:loc>
+      <image:title>Portfolio de proyectos de desarrollo web y IA</image:title>
+      <image:caption>Casos de éxito en marketing digital y automatización con IA</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://neverhype.com/privacy-policy</loc>
+    <lastmod>2025-01-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+</urlset>
